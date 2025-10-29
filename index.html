@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guía Completa de Uso de Virus y Antivirus — Andrés de Santa Cruz</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <img src="imagenes/descarga.jpg class logo">
+  <!-- Font Awesome (íconos) -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1120;
+      --accent1:#6EE7B7;
+      --accent2:#60A5FA;
+      --muted:#9aa7bf;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --maxw:1100px;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent 10%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(110,231,183,0.04), transparent 10%),
+        linear-gradient(180deg,var(--bg), #071124 120%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      backdrop-filter: blur(6px);
+    }
+
+    header.hero{
+      background: linear-gradient(135deg, rgba(96,165,250,0.12), rgba(110,231,183,0.06));
+      border-radius: var(--radius);
+      padding:18px 28px;
+      margin-bottom:20px;
+      display:flex;
+      gap:20px;
+      align-items:center;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* logo ahora usa <img> */
+    .hero .logo{
+      width:88px;
+      height:88px;
+      border-radius:16px;
+      background: linear-gradient(135deg,var(--accent2),var(--accent1));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      font-size:28px;
+      color:#04203d;
+      box-shadow: 0 6px 18px rgba(14,60,93,0.28);
+      flex:0 0 88px;
+      overflow:hidden;
+    }
+    .hero .logo img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .hero h1{
+      margin:0000;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+    .hero p{ margin:6px 0 0; color:var(--muted); font-size:13px }
+
+    main.container{
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* Sidebar */
+    aside.toc{
+      position:sticky;
+      top:28px;
+      height:calc(100vh - 120px);
+      overflow:auto;
+      padding:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .toc h3{ margin:0 0 12px 0; font-size:14px }
+    .toc ol{
+      padding-left:18px;
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .toc a{
+      color:var(--muted);
+      text-decoration:none;
+      display:block;
+      padding:8px 6px;
+      border-radius:8px;
+    }
+    .toc a:hover{ background:var(--glass); color:var(--accent2) }
+
+    /* Content card */
+    section.content{
+      padding:22px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    section.content h2{
+      font-family: "Source Serif 4", serif;
+      margin-top:0;
+      font-size:20px;
+      color: #e8f9ff;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    section.content h3{
+      color: var(--accent1);
+      margin-bottom:6px;
+    }
+    section.content p, section.content li{
+      color:#d8e9fb;
+      line-height:1.55;
+      font-size:15px;
+    }
+    .lead{ color:var(--muted); font-size:15px; margin-bottom:14px }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border-radius:10px;
+      padding:12px 14px;
+      margin:14px 0;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    ul.clean{ padding-left:18px }
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:12px;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#04203d;
+      box-shadow: 0 6px 18px rgba(66,153,225,0.08);
+    }
+
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    /* --- Nuevos estilos para imágenes y figuras --- */
+    .figure{
+      display:block;
+      margin:14px 0;
+      border-radius:10px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+    .figure img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+    .figcaption{
+      padding:8px 12px;
+      font-size:13px;
+      color:var(--muted);
+      background:rgba(0,0,0,0.03);
+    }
+
+    /* Iconos pequeños al lado de elementos */
+    .icon{
+      width:42px;
+      height:42px;
+      object-fit:cover;
+      border-radius:8px;
+      margin-right:12px;
+      flex:0 0 42px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* grid para imágenes pequeñas en lista */
+    .media-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .media-card{
+      border-radius:10px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.02);
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:8px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .media-card img{ width:100%; height:110px; object-fit:cover; border-radius:6px; }
+
+    /* Responsive */
+    @media (max-width:940px){
+      main.container{ grid-template-columns: 1fr; }
+      aside.toc{ order:2; height:auto; position:relative; }
+      section.content{ order:1 }
+      .hero{ padding:14px }
+    }
+
+    /* Print friendly */
+    @media print{
+      body{ background:white; color:black; }
+      header.hero, .toc, footer{ display:none }
+      section.content{ border:none; box-shadow:none; background:transparent; padding:0 }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" role="banner">
+      <div>
+  <img src="imagenes/images.jpg" class="logo">
+</div>
+
+      <div>
+        <h1>Guía Completa de Uso de Virus y Antivirus</h1>
+        <p><strong>Unidad Educativa:</strong> Andrés de Santa Cruz · <strong>Área:</strong> Informática – Bachillerato Técnico Humanístico · <strong>Fecha:</strong> 2025</p>
+      </div>
+      <div style="margin-left:auto; text-align:right">
+        <div class="badge">Edición Estudiantil · 2025</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px">Autores: Estudiantes de la promoción</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <aside class="toc" aria-label="Índice">
+        <h3>Índice rápido</h3>
+        <ol>
+          <li><a href="#introduccion">Introducción</a></li>
+          <li><a href="#conceptos">Conceptos Básicos</a></li>
+          <li><a href="#tipos">Tipos de Virus y Malware</a></li>
+          <li><a href="#formas">Formas de Infección</a></li>
+          <li><a href="#consecuencias">Consecuencias</a></li>
+          <li><a href="#antivirus">Antivirus y Soluciones</a></li>
+          <li><a href="#recomendaciones">Recomendaciones Finales</a></li>
+        </ol>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.02)">
+          <strong style="display:block; margin-bottom:8px">Acciones</strong>
+          <a href="#antivirus"><i class="fa fa-shield-alt"></i> Ver antivirus recomendados</a>
+          <a href="#recomendaciones"><i class="fa fa-check-circle"></i> Ver recomendaciones</a>
+          <a href="#formas"><i class="fa fa-wifi"></i> Vías de infección</a>
+        </div>
+      </aside>
+
+      <section class="content" id="maincontent" role="main">
+        <article id="introduccion">
+          <h2>Introducción</h2>
+          <p class="lead">La tecnología se ha convertido en un pilar fundamental en la vida de los estudiantes y docentes, ya que las computadoras permiten realizar una gran cantidad de actividades esenciales: desde redactar trabajos en procesadores de texto, crear presentaciones, investigar en internet y comunicarse en línea, hasta utilizar plataformas educativas que facilitan el aprendizaje a distancia.</p>
+
+          <div class="card">
+            <p>No obstante, este avance también ha traído consigo una serie de riesgos que pueden afectar negativamente el rendimiento académico y la seguridad de la información.</p>
+
+            <p>Uno de los problemas más comunes es la presencia de virus informáticos y otros tipos de programas maliciosos que ingresan a los equipos de manera silenciosa y se propagan rápidamente entre usuarios desprevenidos. En el caso de nuestra Unidad Educativa “Andrés de Santa Cruz”, la situación es aún más evidente, ya que gran parte de los estudiantes utilizan memorias USB para transferir archivos, navegan por internet sin precauciones y en muchos casos no cuentan con conocimientos básicos sobre protección digital.</p>
+
+            <p>Por esta razón, la presente guía tiene el propósito de orientar a los estudiantes en el reconocimiento de los virus informáticos, su clasificación, las formas de propagación, los efectos que producen, así como en el uso adecuado de programas antivirus. El material está diseñado con un lenguaje claro, ejemplos prácticos y recomendaciones útiles, de manera que pueda servir tanto dentro de la institución educativa como en el hogar, logrando que cada estudiante se convierta en un usuario responsable y consciente de la importancia de proteger sus dispositivos digitales.</p>
+          </div>
+        </article>
+
+        <article id="conceptos">
+          <h2>Conceptos Básicos</h2>
+          <p>Para entender la problemática de los virus informáticos, es necesario repasar algunos conceptos básicos de la informática:</p>
+
+          <ul class="clean">
+            <li><strong>Computadora:</strong> se trata de un dispositivo electrónico programable capaz de recibir, procesar y almacenar información. Está conformada por dos partes principales: el hardware (elementos físicos como procesador, memoria RAM, teclado, disco duro) y el software (conjunto de programas que permiten que el hardware funcione). En el ámbito educativo, las computadoras son esenciales, ya que sirven como medio de aprendizaje y herramienta de investigación.</li>
+
+            <li><strong>Sistema Operativo:</strong> es el programa más importante de la computadora, ya que gestiona los recursos del hardware y proporciona la interfaz que conecta al usuario con la máquina. Ejemplos comunes son Windows, Linux, MacOS y Android. Un sistema operativo desactualizado se convierte en un blanco fácil para los virus informáticos.</li>
+
+            <li><strong>Manual y Guía:</strong> un manual es un documento completo que describe de forma detallada cómo utilizar un programa o dispositivo, mientras que una guía es más breve y directa, con recomendaciones claras y prácticas. Este material, por ejemplo, funciona como guía para orientar a los estudiantes en medidas de seguridad informática.</li>
+
+            <li><strong>Virus Informático:</strong> es un software malicioso diseñado para alterar el funcionamiento normal de un sistema sin el consentimiento del usuario. Los virus pueden dañar archivos, robar información, ralentizar los equipos o incluso inutilizarlos. Al igual que los virus biológicos, los informáticos se propagan de un “huésped” a otro a través de diversos medios.</li>
+          </ul>
+        </article>
+
+        <article id="tipos">
+          <h2>Tipos de Virus y Malware</h2>
+
+          <!-- imagen representativa de la sección -->
+          <figure class="figure" aria-hidden="false">
+            <img src="imagenes/descarga (2).jpg" alt="Ilustración tipos de malware (virus, gusanos, troyanos)">
+            <div class="figcaption">Tipos de malware: virus, gusanos, troyanos, ransomware, etc.</div>
+          </figure>
+
+          <p>Los virus informáticos han evolucionado con el tiempo, adaptándose a nuevas tecnologías y generando cada vez mayores riesgos. Entre los tipos más comunes tenemos:</p>
+
+          <div class="media-grid">
+            <div class="media-card">
+              <img src="imagenes/images (1).jpg" alt="Virus de programa">
+              <div><strong>Virus de Programa:</strong> se alojan en archivos ejecutables y se activan al abrirlos. Son peligrosos porque pueden infectar múltiples programas rápidamente.</div>
+            </div>
+
+            <div class="media-card">
+              <img src="imagenes/imagen12.jpg" alt="Gusanos">
+              <div><strong>Gusanos (Worms):</strong> se replican de manera autónoma a través de redes locales o internet, consumiendo recursos y ralentizando el sistema.</div>
+            </div>
+
+            <div class="media-card">
+              <img src="imagenes/images (2).jpg" alt="Troyanos">
+              <div><strong>Troyanos (Trojans):</strong> aparentan ser aplicaciones útiles, pero en realidad permiten que personas externas tomen control del equipo.</div>
+            </div>
+
+            <div class="media-card">
+              <img src="imagenes/que-ransomware-resulta-más-dañino.jpg" alt="Ransomware">
+              <div><strong>Ransomware:</strong> secuestra la información del usuario bloqueando archivos o sistemas enteros y exigiendo un pago para su liberación.</div>
+            </div>
+
+            <div class="media-card">
+              <img src="imagenes/descarga (3).jpg" alt="Spyware">
+              <div><strong>Spyware:</strong> recopila información personal del usuario sin que este lo sepa, como contraseñas, historial de navegación y datos sensibles.</div>
+            </div>
+
+            <div class="media-card">
+              <img src="imagenes/adware.jpg" alt="Adware">
+              <div><strong>Adware:</strong> inunda el sistema con anuncios molestos que entorpecen la navegación y reducen la productividad.</div>
+            </div>
+
+            <div class="media-card">
+              <img src="imagenes/images (3).jpg" alt="Macros">
+              <div><strong>Macros:</strong> se propagan a través de documentos de Word, Excel u otros programas de ofimática, afectando tanto a usuarios individuales como a redes completas.</div>
+            </div>
+
+            <div class="media-card">
+              <img src="imagenes/descarg3a.jpg" alt="Rootkits y Keyloggers">
+              <div><strong>Rootkits y Keyloggers:</strong> permiten el acceso oculto al sistema o registran cada tecla presionada, robando información confidencial.</div>
+            </div>
+          </div>
+        </article>
+
+        <article id="formas">
+          <h2>Formas de Infección</h2>
+
+          <figure class="figure">
+            <img src="imagenes/image-61660.jpg" alt="Vías de infección: USB, correo, descargas">
+            <div class="figcaption">Vías de infección más comunes en entornos escolares.</div>
+          </figure>
+
+          <p>Los virus informáticos requieren de un medio de transmisión para propagarse. Las vías más frecuentes son:</p>
+
+          <ol>
+            <li><strong>Dispositivos extraíbles (USB, discos externos):</strong> son uno de los principales medios de contagio en los colegios, ya que los estudiantes comparten archivos sin revisarlos previamente.</li>
+            <li><strong>Correos electrónicos:</strong> los atacantes envían mensajes con archivos adjuntos aparentemente inofensivos, pero que contienen virus ocultos.</li>
+            <li><strong>Descargas de internet:</strong> programas pirata, música, películas o juegos descargados de páginas no seguras suelen estar infectados.</li>
+            <li><strong>Redes públicas:</strong> las conexiones Wi-Fi abiertas son un riesgo, pues pueden ser aprovechadas por atacantes para instalar malware.</li>
+            <li><strong>Sitios web maliciosos:</strong> algunas páginas están diseñadas exclusivamente para instalar virus en los dispositivos de los visitantes.</li>
+          </ol>
+
+          <p><em>Es importante recordar que los virus no se instalan solos: siempre requieren una acción del usuario (abrir un archivo, descargar un programa, conectar un USB) para ingresar al sistema. Por ello, la mejor prevención es la prudencia y el sentido común.</em></p>
+        </article>
+
+        <article id="consecuencias">
+          <h2>Consecuencias de una Infección</h2>
+
+          <figure class="figure">
+            <img src="imagenes/troyanosvirus.jpg" alt="Consecuencias de virus informáticos">
+            <div class="figcaption">Consecuencias frecuentes: pérdida de archivos, ralentización y robo de datos.</div>
+          </figure>
+
+          <p>Los efectos de un virus pueden variar en intensidad, pero en la mayoría de los casos causan pérdidas considerables. Entre las principales consecuencias se encuentran:</p>
+
+          <ul class="clean">
+            <li><strong>Lentitud generalizada del sistema:</strong> la computadora responde más despacio, los programas tardan en abrir y la navegación en internet se vuelve más pesada.</li>
+            <li><strong>Daño o pérdida de archivos:</strong> los virus pueden eliminar documentos importantes o corromperlos de manera que no puedan recuperarse.</li>
+            <li><strong>Bloqueo total del sistema:</strong> algunos virus afectan los archivos de inicio del sistema operativo, impidiendo que la computadora encienda correctamente.</li>
+            <li><strong>Robo de información:</strong> los atacantes pueden obtener contraseñas, cuentas de correo, números de tarjetas u otros datos confidenciales.</li>
+            <li><strong>Daño económico:</strong> reparar o reinstalar sistemas infectados genera gastos innecesarios en mantenimiento.</li>
+            <li><strong>Afectación académica:</strong> cuando los equipos de la sala de informática dejan de funcionar, se interrumpen las clases y se pierde tiempo de estudio.</li>
+          </ul>
+        </article>
+
+        <article id="antivirus">
+          <h2>Antivirus y Soluciones</h2>
+
+          <figure class="figure">
+            <img src="imagenes/GettyImages-1365847213.jpg" alt="Iconos o capturas de antivirus recomendados">
+            <div class="figcaption">Algunas soluciones antivirus y herramientas de protección.</div>
+          </figure>
+
+          <p>La defensa más efectiva contra los virus es el uso de programas antivirus, los cuales están diseñados para detectar y eliminar amenazas. Existen varias modalidades de antivirus:</p>
+
+          <ul class="clean">
+            <li><strong>Antivirus Local:</strong> instalados directamente en la computadora. Ofrecen protección en tiempo real y escaneos manuales.</li>
+            <li><strong>Antivirus en la Nube:</strong> funcionan mediante servidores externos, lo que garantiza una detección más rápida y actualizada.</li>
+            <li><strong>Antimalwares:</strong> especializados en eliminar amenazas específicas como ransomware o spyware.</li>
+            <li><strong>Firewalls:</strong> barreras de seguridad que bloquean accesos no autorizados a la computadora.</li>
+          </ul>
+
+          <p>Ejemplos de antivirus recomendados incluyen <strong>Windows Defender, Avast, Kaspersky, Norton, Bitdefender y ESET</strong>. Todos ellos requieren actualizaciones constantes para funcionar correctamente.</p>
+
+          <div class="card">
